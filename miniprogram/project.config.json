@@ -1,0 +1,22 @@
+{
+  "description": "餐饮收银系统",
+  "packOptions": { "ignore": [] },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "newFeature": true,
+    "autoAudits": false,
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.3.0",
+  "appid": "your_wx_appid_here",
+  "projectname": "restaurant-pos",
+  "condition": {}
+}

@@ -1,0 +1,130 @@
+<!-- pages/admin/inventory/inventory.wxml - 食材库存管理 -->
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">食材库存管理</text>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'ingredients' ? 'active' : ''}}" data-tab="ingredients" catchtap="onTabChange">食材列表</view>
+    <view class="tab-item {{activeTab === 'in' ? 'active' : ''}}" data-tab="in" catchtap="onTabChange">入库记录</view>
+    <view class="tab-item {{activeTab === 'out' ? 'active' : ''}}" data-tab="out" catchtap="onTabChange">出库记录</view>
+  </view>
+
+  <!-- 食材列表 -->
+  <block wx:if="{{activeTab === 'ingredients'}}">
+    <view class="action-bar">
+      <button class="btn-primary btn-small" catchtap="onAddIngredient">+ 新增食材</button>
+      <button class="btn-secondary btn-small" catchtap="onShowInModal">📦 入库</button>
+    </view>
+
+    <view class="list-card" wx:for="{{ingredients}}" wx:key="id">
+      <view class="list-item">
+        <view class="list-item-left">
+          <text class="item-title">{{item.name}}</text>
+          <text class="item-subtitle">库存: {{item.stock_quantity}}{{item.unit}} | 单价: ¥{{item.unit_price}}</text>
+        </view>
+        <view class="list-item-right">
+          <button class="btn-secondary btn-small" data-item="{{item}}" catchtap="onEditIngredient">编辑</button>
+          <button class="btn-danger btn-small" data-id="{{item.id}}" catchtap="onDeleteIngredient">删除</button>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 入库记录 -->
+  <block wx:if="{{activeTab === 'in'}}">
+    <view class="list-card" wx:for="{{inRecords}}" wx:key="id">
+      <view class="list-item">
+        <view class="list-item-left">
+          <text class="item-title">{{item.ingredient_name}}</text>
+          <text class="item-subtitle">数量: {{item.quantity}}{{item.unit}} | 总额: ¥{{item.total_amount}}</text>
+          <text class="item-subtitle small">供应商: {{item.supplier || '-'}} | {{item.created_at}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{inRecords.length === 0}}"><text>暂无入库记录</text></view>
+  </block>
+
+  <!-- 出库记录 -->
+  <block wx:if="{{activeTab === 'out'}}">
+    <view class="list-card" wx:for="{{outRecords}}" wx:key="id">
+      <view class="list-item">
+        <view class="list-item-left">
+          <text class="item-title">{{item.ingredient_name}}</text>
+          <text class="item-subtitle">消耗: {{item.quantity}}{{item.unit}} | 成本: ¥{{item.total_cost}}</text>
+          <text class="item-subtitle small">关联: {{item.menu_name}} ({{item.order_no}}) | {{item.created_at}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{outRecords.length === 0}}"><text>暂无出库记录</text></view>
+  </block>
+</view>
+
+<!-- 食材编辑弹窗 -->
+<view class="modal-mask" wx:if="{{showIngredientModal}}" catchtap="closeIngredientModal"></view>
+<view class="modal-content" wx:if="{{showIngredientModal}}">
+  <view class="modal-header">
+    <text class="modal-title">{{ingEditMode ? '编辑' : '新增'}}食材</text>
+    <text class="modal-close" catchtap="closeIngredientModal">✕</text>
+  </view>
+  <view class="modal-body">
+    <view class="form-group">
+      <text class="form-label">食材名称</text>
+      <input class="form-input" value="{{ingForm.name}}" placeholder="如: 鸡腿肉" data-field="name" bindinput="onIngFormInput"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">库存数量</text>
+      <input class="form-input" type="digit" value="{{ingForm.stock_quantity}}" data-field="stock_quantity" bindinput="onIngFormInput"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">单位</text>
+      <input class="form-input" value="{{ingForm.unit}}" data-field="unit" bindinput="onIngFormInput"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">采购单价</text>
+      <input class="form-input" type="digit" value="{{ingForm.unit_price}}" data-field="unit_price" bindinput="onIngFormInput"/>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-cancel" catchtap="closeIngredientModal">取消</button>
+    <button class="btn-primary" catchtap="onSaveIngredient">保存</button>
+  </view>
+</view>
+
+<!-- 入库弹窗 -->
+<view class="modal-mask" wx:if="{{showInModal}}" catchtap="closeInModal"></view>
+<view class="modal-content" wx:if="{{showInModal}}">
+  <view class="modal-header">
+    <text class="modal-title">食材入库</text>
+    <text class="modal-close" catchtap="closeInModal">✕</text>
+  </view>
+  <view class="modal-body">
+    <view class="form-group">
+      <text class="form-label">选择食材</text>
+      <picker range="{{ingredients}}" range-key="name" value="{{inForm.ingredient_id}}" bindchange="onInIngredientChange">
+        <view class="form-input">{{ingredients.find(i => i.id == inForm.ingredient_id)?.name || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">入库数量</text>
+      <input class="form-input" type="digit" value="{{inForm.quantity}}" data-field="quantity" bindinput="onInFormInput" placeholder="如: 100"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">采购单价 (元)</text>
+      <input class="form-input" type="digit" value="{{inForm.unit_price}}" data-field="unit_price" bindinput="onInFormInput" placeholder="如: 15.5"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">供应商</text>
+      <input class="form-input" value="{{inForm.supplier}}" data-field="supplier" bindinput="onInFormInput" placeholder="可选"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">经手人</text>
+      <input class="form-input" value="{{inForm.operator}}" data-field="operator" bindinput="onInFormInput" placeholder="可选"/>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-cancel" catchtap="closeInModal">取消</button>
+    <button class="btn-primary" catchtap="onConfirmIn">确认入库</button>
+  </view>
+</view>

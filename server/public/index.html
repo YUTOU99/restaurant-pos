@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>餐饮收银系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <header id="header">
+      <div class="logo">🍽️ 餐饮收银系统</div>
+      <nav id="nav">
+        <a class="nav-item active" data-page="tables" onclick="switchPage('tables')">🎯 桌台总览</a>
+        <a class="nav-item" data-page="order" onclick="switchPage('order')">📝 点菜</a>
+        <a class="nav-item" data-page="checkout" onclick="switchPage('checkout')">💰 买单</a>
+        <a class="nav-item" data-page="admin" onclick="switchPage('admin')">⚙️ 后台管理</a>
+      </nav>
+      <div class="header-status" id="headerStatus"></div>
+    </header>
+
+    <main id="main">
+      <!-- ====== 页面1: 桌台总览 ====== -->
+      <section id="page-tables" class="page active">
+        <div class="page-header">
+          <h2>桌台总览</h2>
+          <div class="page-actions">
+            <button class="btn btn-sm btn-outline" onclick="refreshTables()">🔄 刷新</button>
+          </div>
+        </div>
+        <div class="stats-row" id="statsRow"></div>
+        <div class="table-grid" id="tableGrid"></div>
+      </section>
+
+      <!-- ====== 页面2: 点菜 ====== -->
+      <section id="page-order" class="page">
+        <div class="page-header">
+          <h2>点菜</h2>
+          <div class="page-actions">
+            <span id="orderTableInfo" style="font-size:14px;color:#666;margin-right:12px;"></span>
+            <button class="btn btn-sm btn-outline" onclick="switchPage('tables')">← 返回选桌</button>
+          </div>
+        </div>
+        <div id="orderContainer" class="order-container">
+          <div class="order-empty">
+            <p>👆 请先在 <a href="#" onclick="switchPage('tables')">桌台总览</a> 中点击空闲桌台开台</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== 页面3: 买单 ====== -->
+      <section id="page-checkout" class="page">
+        <div class="page-header">
+          <h2>买单</h2>
+          <div class="page-actions">
+            <button class="btn btn-sm btn-outline" onclick="switchPage('tables')">← 返回桌台</button>
+          </div>
+        </div>
+        <div id="checkoutContainer"><div class="order-empty"><p>👈 请先从桌台总览进入订单</p></div></div>
+      </section>
+
+      <!-- ====== 页面4: 后台管理 ====== -->
+      <section id="page-admin" class="page">
+        <div class="admin-container">
+          <aside class="admin-sidebar">
+            <a class="admin-nav-item active" data-admin="dashboard" onclick="switchAdmin('dashboard')">📊 概览</a>
+            <a class="admin-nav-item" data-admin="tables" onclick="switchAdmin('tables')">🪑 桌台管理</a>
+            <a class="admin-nav-item" data-admin="categories" onclick="switchAdmin('categories')">📂 分类管理</a>
+            <a class="admin-nav-item" data-admin="menu" onclick="switchAdmin('menu')">🍜 菜品管理</a>
+            <a class="admin-nav-item" data-admin="inventory" onclick="switchAdmin('inventory')">📦 库存管理</a>
+            <a class="admin-nav-item" data-admin="reports" onclick="switchAdmin('reports')">📈 数据报表</a>
+          </aside>
+          <main class="admin-content" id="adminContent"></main>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast 通知 -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

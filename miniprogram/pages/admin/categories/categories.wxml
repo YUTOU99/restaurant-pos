@@ -1,0 +1,38 @@
+<!-- pages/admin/categories/categories.wxml - 分类管理 -->
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">菜品分类管理</text>
+    <button class="btn-primary btn-small" catchtap="onAdd">+ 新增分类</button>
+  </view>
+
+  <view class="list-card" wx:for="{{categories}}" wx:key="id">
+    <view class="list-item">
+      <view class="list-item-left">
+        <text class="item-title">{{item.name}}</text>
+        <text class="item-subtitle">{{item.menu_count || 0}}个菜品 | 排序:{{item.sort_order}}</text>
+      </view>
+      <view class="list-item-right">
+        <button class="btn-secondary btn-small" data-cat="{{item}}" catchtap="onEdit">编辑</button>
+        <button class="btn-danger btn-small" data-id="{{item.id}}" catchtap="onDelete">删除</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="modal-mask" wx:if="{{showModal}}" catchtap="closeModal"></view>
+<view class="modal-content" wx:if="{{showModal}}">
+  <view class="modal-header">
+    <text class="modal-title">{{editMode ? '编辑' : '新增'}}分类</text>
+    <text class="modal-close" catchtap="closeModal">✕</text>
+  </view>
+  <view class="modal-body">
+    <view class="form-group">
+      <text class="form-label">分类名称</text>
+      <input class="form-input" value="{{formName}}" placeholder="如: 热菜、凉菜" bindinput="onNameInput"/>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-cancel" catchtap="closeModal">取消</button>
+    <button class="btn-primary" catchtap="onSave">保存</button>
+  </view>
+</view>

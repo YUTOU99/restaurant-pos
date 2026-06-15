@@ -1,0 +1,268 @@
+/* ===== 餐饮收银系统 - 全局样式 ===== */
+:root {
+  --primary: #e74c3c;
+  --primary-hover: #c0392b;
+  --primary-light: #fde8e8;
+  --success: #27ae60;
+  --warning: #f39c12;
+  --danger: #e74c3c;
+  --bg: #f5f6fa;
+  --card: #fff;
+  --border: #e8e8e8;
+  --text: #2c3e50;
+  --text-light: #95a5a6;
+  --text-secondary: #7f8c8d;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); }
+
+/* ===== Header ===== */
+#header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.logo { font-size: 20px; font-weight: 700; color: var(--primary); margin-right: 40px; white-space: nowrap; }
+#nav { display: flex; gap: 4px; flex: 1; }
+.nav-item {
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.nav-item:hover { background: var(--primary-light); color: var(--primary); }
+.nav-item.active { background: var(--primary); color: #fff; }
+.header-status { font-size: 13px; color: var(--text-light); white-space: nowrap; }
+
+/* ===== Main ===== */
+#main { padding: 20px; max-width: 1400px; margin: 0 auto; }
+.page { display: none; }
+.page.active { display: block; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.page-header h2 { font-size: 22px; font-weight: 700; }
+.page-actions { display: flex; align-items: center; gap: 8px; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 20px; border: none; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { background: #219a52; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-warning { background: var(--warning); color: #fff; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
+.btn-xs { padding: 4px 10px; font-size: 12px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== 统计行 ===== */
+.stats-row { display: flex; gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  flex: 1; background: var(--card); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow); text-align: center;
+}
+.stat-card .num { font-size: 32px; font-weight: 700; color: var(--primary); }
+.stat-card .label { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+
+/* ===== 桌台网格 ===== */
+.table-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+.table-card {
+  background: var(--card); border-radius: var(--radius); padding: 16px;
+  box-shadow: var(--shadow); cursor: pointer; transition: all 0.2s;
+  text-align: center; border: 2px solid transparent;
+}
+.table-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+.table-card.free { border-color: var(--success); }
+.table-card.occupied { border-color: var(--primary); background: var(--primary-light); }
+.table-card .table-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.table-card .table-cap { font-size: 13px; color: var(--text-light); }
+.table-card .table-status { font-size: 12px; margin-top: 8px; padding: 2px 10px; border-radius: 10px; display: inline-block; }
+.table-card.free .table-status { background: #e8f5e9; color: var(--success); }
+.table-card.occupied .table-status { background: #fce4e4; color: var(--danger); }
+
+/* ===== 点菜 ===== */
+.order-container { display: flex; gap: 16px; min-height: 500px; }
+.order-categories { width: 160px; flex-shrink: 0; }
+.order-categories .cat-item {
+  padding: 12px 16px; border-radius: var(--radius-sm); cursor: pointer;
+  margin-bottom: 4px; font-size: 14px; color: var(--text-secondary); transition: all 0.2s;
+}
+.order-categories .cat-item:hover { background: var(--primary-light); color: var(--primary); }
+.order-categories .cat-item.active { background: var(--primary); color: #fff; }
+.order-items { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; align-content: start; }
+.menu-card {
+  background: var(--card); border-radius: var(--radius); padding: 16px;
+  box-shadow: var(--shadow); cursor: pointer; transition: all 0.2s;
+  text-align: center; border: 1px solid var(--border);
+}
+.menu-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+.menu-card .menu-price { font-size: 20px; font-weight: 700; color: var(--primary); margin: 8px 0; }
+.menu-card .menu-name { font-size: 14px; font-weight: 500; }
+.menu-card .menu-badge {
+  display: inline-block; background: var(--primary); color: #fff;
+  border-radius: 50%; width: 24px; height: 24px; line-height: 24px;
+  font-size: 12px; font-weight: 700; position: relative; top: -4px;
+}
+.order-sidebar {
+  width: 320px; flex-shrink: 0; background: var(--card);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; max-height: 600px;
+}
+.order-sidebar-header { padding: 16px; border-bottom: 1px solid var(--border); font-weight: 600; }
+.order-sidebar-list { flex: 1; overflow-y: auto; padding: 0 16px; }
+.order-selected-item {
+  display: flex; align-items: center; padding: 10px 0;
+  border-bottom: 1px solid var(--border); font-size: 14px;
+}
+.order-selected-item:last-child { border-bottom: none; }
+.order-selected-item .name { flex: 1; }
+.order-selected-item .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+.order-selected-item .qty-ctrl button {
+  width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--card); cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;
+}
+.order-selected-item .qty-ctrl span { min-width: 20px; text-align: center; font-weight: 600; }
+.order-sidebar-footer {
+  padding: 16px; border-top: 1px solid var(--border);
+}
+.order-sidebar-footer .total-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+.order-sidebar-footer .total-row .price { font-weight: 600; color: var(--primary); }
+.order-sidebar-footer .btn { width: 100%; }
+
+/* ===== 弹窗 ===== */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-box {
+  background: var(--card); border-radius: var(--radius); padding: 24px;
+  min-width: 360px; max-width: 500px; box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.modal-box h3 { margin-bottom: 16px; }
+.modal-box .form-group { margin-bottom: 12px; }
+.modal-box label { display: block; font-size: 13px; color: var(--text-light); margin-bottom: 4px; }
+.modal-box input, .modal-box select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 14px; outline: none;
+}
+.modal-box input:focus, .modal-box select:focus { border-color: var(--primary); }
+.modal-box .btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+
+/* ===== 买单 ===== */
+#checkoutContainer { max-width: 800px; margin: 0 auto; }
+.checkout-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; margin-bottom: 16px; }
+.checkout-card h3 { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.checkout-item {
+  display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border);
+  font-size: 14px; gap: 12px;
+}
+.checkout-item .name { flex: 1; font-weight: 500; }
+.checkout-item .qty { color: var(--text-secondary); min-width: 40px; text-align: center; }
+.checkout-item .price { min-width: 80px; text-align: right; color: var(--primary); font-weight: 600; }
+.checkout-item .actions { display: flex; gap: 4px; }
+.checkout-total {
+  padding: 16px 0; text-align: right; font-size: 18px;
+  border-top: 2px solid var(--border); margin-top: 8px;
+}
+.checkout-total .orig { color: var(--text-light); text-decoration: line-through; font-size: 14px; margin-right: 12px; }
+.checkout-total .final { font-weight: 700; color: var(--primary); font-size: 24px; }
+.pay-options { display: flex; gap: 12px; margin-top: 16px; }
+.pay-options .btn { flex: 1; padding: 14px; font-size: 16px; justify-content: center; }
+
+/* ===== 后台管理 ===== */
+.admin-container { display: flex; gap: 20px; }
+.admin-sidebar {
+  width: 200px; flex-shrink: 0; background: var(--card);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px;
+}
+.admin-nav-item {
+  display: block; padding: 10px 16px; border-radius: var(--radius-sm);
+  margin-bottom: 4px; font-size: 14px; cursor: pointer;
+  color: var(--text-secondary); text-decoration: none; transition: all 0.2s;
+}
+.admin-nav-item:hover { background: var(--primary-light); color: var(--primary); }
+.admin-nav-item.active { background: var(--primary); color: #fff; }
+.admin-content { flex: 1; min-height: 500px; }
+.admin-page { display: none; }
+.admin-page.active { display: block; }
+.admin-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-bottom: 16px; }
+.admin-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.admin-card-header h3 { font-size: 16px; }
+
+/* ===== 表格 ===== */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td {
+  padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px;
+}
+.data-table th { font-weight: 600; color: var(--text-secondary); font-size: 13px; }
+.data-table tr:hover { background: #f8f9fa; }
+.data-table .actions { display: flex; gap: 4px; }
+
+/* ===== 表单 ===== */
+.form-row { display: flex; gap: 12px; margin-bottom: 12px; }
+.form-row .form-group { flex: 1; }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 13px; color: var(--text-light); margin-bottom: 4px; }
+.form-group input, .form-group select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 14px; outline: none;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+
+/* ===== 报表 ===== */
+.report-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.report-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+
+/* ===== 空状态 ===== */
+.order-empty { text-align: center; padding: 60px 20px; color: var(--text-light); }
+.order-empty p { font-size: 16px; }
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  background: #333; color: #fff; padding: 12px 24px; border-radius: 8px;
+  font-size: 14px; z-index: 999; opacity: 0; transition: all 0.3s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+/* ===== 响应式 ===== */
+@media (max-width: 1024px) {
+  .order-container { flex-direction: column; }
+  .order-categories { width: 100%; display: flex; gap: 8px; overflow-x: auto; }
+  .order-categories .cat-item { white-space: nowrap; flex-shrink: 0; }
+  .order-sidebar { width: 100%; max-height: 300px; }
+  .admin-container { flex-direction: column; }
+  .admin-sidebar { width: 100%; display: flex; gap: 8px; flex-wrap: wrap; }
+  .admin-nav-item { margin-bottom: 0; }
+}
+@media (max-width: 640px) {
+  #header { flex-wrap: wrap; height: auto; padding: 8px 12px; }
+  #nav { order: 3; width: 100%; margin-top: 8px; overflow-x: auto; }
+  .nav-item { font-size: 13px; padding: 6px 12px; white-space: nowrap; }
+  .logo { font-size: 16px; margin-right: 16px; }
+  #main { padding: 12px; }
+  .table-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+  .order-items { grid-template-columns: repeat(2, 1fr); }
+}

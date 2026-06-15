@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/order/order",
+    "pages/checkout/checkout",
+    "pages/admin/tables/tables",
+    "pages/admin/categories/categories",
+    "pages/admin/menu/menu",
+    "pages/admin/inventory/inventory",
+    "pages/admin/reports/reports"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTitleText": "餐饮收银系统",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#ff6b35",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "桌台",
+        "iconPath": "images/table.png",
+        "selectedIconPath": "images/table_active.png"
+      },
+      {
+        "pagePath": "pages/admin/tables/tables",
+        "text": "管理",
+        "iconPath": "images/admin.png",
+        "selectedIconPath": "images/admin_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

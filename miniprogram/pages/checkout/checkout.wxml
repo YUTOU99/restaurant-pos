@@ -1,0 +1,173 @@
+<!-- pages/checkout/checkout.wxml - 买单页面 -->
+<view class="page-container checkout-page">
+  <!-- 订单头部 -->
+  <view class="card checkout-header">
+    <view class="header-row">
+      <text class="table-label">{{tableName || '未知桌台'}}</text>
+      <text class="order-status" wx:if="{{order.status === 'paid'}}">已支付</text>
+      <text class="order-status pending" wx:if="{{order.status === 'pending'}}">未支付</text>
+    </view>
+    <view class="header-row">
+      <text class="order-no">订单号: {{order.order_no}}</text>
+      <text class="order-time">{{order.created_at}}</text>
+    </view>
+    <text class="people-label">人数: {{order.people_count}}人</text>
+  </view>
+
+  <!-- 菜品明细（含操作按钮） -->
+  <view class="card section">
+    <view class="section-title">菜品明细</view>
+    <view class="item-list">
+      <view class="checkout-item" wx:for="{{items}}" wx:key="id">
+        <view class="item-main">
+          <view class="item-name-row">
+            <text class="item-name {{item.is_gift ? 'gift' : ''}}">
+              {{item.item_name}}
+              <text wx:if="{{item.is_gift}}">(赠送)</text>
+            </text>
+            <text class="item-qty">×{{item.quantity}}</text>
+          </view>
+          <view class="item-price-row">
+            <text class="item-unit-price">¥{{item.unit_price}}</text>
+            <text class="item-subtotal">= ¥{{item.subtotal}}</text>
+            <text class="item-discount-tag" wx:if="{{item.item_discount < 1}}">
+              {{Math.round(item.item_discount * 100)}}折
+            </text>
+          </view>
+        </view>
+        <!-- 操作按钮（仅未支付订单） -->
+        <view class="item-actions" wx:if="{{order.status === 'pending'}}">
+          <view class="action-btn danger" data-itemid="{{item.id}}" catchtap="onRemoveItem">删除</view>
+          <view class="action-btn success" data-itemid="{{item.id}}" catchtap="onGiftItem">赠送</view>
+          <view class="action-btn primary" data-item="{{item}}" catchtap="onItemDiscount">打折</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 整单折扣 -->
+  <view class="card section" wx:if="{{order.status === 'pending'}}">
+    <view class="section-title">整单操作</view>
+    <view class="discount-row">
+      <text>整单折扣</text>
+      <view class="discount-value" catchtap="onShowDiscountInput">
+        <text>{{discountPercent}}%</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="total-row">
+      <text>原价</text>
+      <text class="original-price">¥{{order.total_amount}}</text>
+    </view>
+    <view class="total-row" wx:if="{{order.discount_amount > 0}}">
+      <text>优惠</text>
+      <text class="discount-amount">-¥{{order.discount_amount}}</text>
+    </view>
+    <view class="total-row final">
+      <text>应付金额</text>
+      <text class="final-price">¥{{order.final_amount}}</text>
+    </view>
+  </view>
+
+  <!-- 支付方式（仅未支付） -->
+  <view class="card section" wx:if="{{order.status === 'pending'}}">
+    <view class="section-title">选择支付方式</view>
+    <view class="pay-methods">
+      <view class="pay-method" data-method="cash" catchtap="onSelectPayMethod">
+        <text class="pay-icon">💰</text>
+        <text class="pay-name">现金</text>
+        <text class="pay-arrow">›</text>
+      </view>
+      <view class="pay-method" data-method="wechat" catchtap="onSelectPayMethod">
+        <text class="pay-icon">💚</text>
+        <text class="pay-name">微信支付</text>
+        <text class="pay-arrow">›</text>
+      </view>
+      <view class="pay-method" data-method="alipay" catchtap="onSelectPayMethod">
+        <text class="pay-icon">💙</text>
+        <text class="pay-name">支付宝</text>
+        <text class="pay-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已支付记录 -->
+  <view class="card section" wx:if="{{payments.length > 0}}">
+    <view class="section-title">支付记录</view>
+    <view class="pay-record" wx:for="{{payments}}" wx:key="id">
+      <text>{{getPayMethodName(item.method)}}</text>
+      <text>¥{{item.amount}}</text>
+      <text class="pay-time">{{item.paid_at}}</text>
+    </view>
+  </view>
+
+  <!-- 取消订单 -->
+  <view class="card" wx:if="{{order.status === 'pending'}}">
+    <view class="cancel-order-btn" catchtap="onCancelOrder">取消订单</view>
+  </view>
+</view>
+
+<!-- 整单折扣弹窗 -->
+<view class="modal-mask" wx:if="{{showDiscountInput}}" catchtap="onCloseModal"></view>
+<view class="modal-content" wx:if="{{showDiscountInput}}">
+  <view class="modal-header">
+    <text class="modal-title">设置整单折扣</text>
+    <text class="modal-close" catchtap="onCloseModal">✕</text>
+  </view>
+  <view class="modal-body">
+    <view class="form-group">
+      <text class="form-label">折扣百分比 (%)</text>
+      <input class="form-input" type="digit" value="{{discountInput}}" 
+        placeholder="输入 1-100" bindinput="onDiscountInput"/>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-cancel" catchtap="onCloseModal">取消</button>
+    <button class="btn-primary" catchtap="onConfirmDiscount">确认</button>
+  </view>
+</view>
+
+<!-- 单品折扣弹窗 -->
+<view class="modal-mask" wx:if="{{showItemDiscountModal}}" catchtap="onCloseModal"></view>
+<view class="modal-content" wx:if="{{showItemDiscountModal}}">
+  <view class="modal-header">
+    <text class="modal-title">{{discountItem.item_name}} - 单品折扣</text>
+    <text class="modal-close" catchtap="onCloseModal">✕</text>
+  </view>
+  <view class="modal-body">
+    <view class="form-group">
+      <text class="form-label">折扣百分比 (%)</text>
+      <input class="form-input" type="digit" value="{{itemDiscountInput}}" 
+        placeholder="输入 1-100" bindinput="onItemDiscountInput"/>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-cancel" catchtap="onCloseModal">取消</button>
+    <button class="btn-primary" catchtap="onConfirmItemDiscount">确认</button>
+  </view>
+</view>
+
+<!-- 支付确认弹窗 -->
+<view class="modal-mask" wx:if="{{showPayModal}}" catchtap="closePayModal"></view>
+<view class="modal-content" wx:if="{{showPayModal}}">
+  <view class="modal-header">
+    <text class="modal-title">确认支付</text>
+    <text class="modal-close" catchtap="closePayModal">✕</text>
+  </view>
+  <view class="modal-body">
+    <view class="pay-confirm-info">
+      <text class="pay-confirm-method">支付方式: {{getPayMethodName(payMethod)}}</text>
+      <text class="pay-confirm-amount">支付金额: ¥{{payAmount}}</text>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-cancel" catchtap="closePayModal">取消</button>
+    <button class="btn-primary" catchtap="onConfirmPay">确认支付</button>
+  </view>
+</view>
+
+<!-- 加载 -->
+<view class="loading-full" wx:if="{{loading}}">
+  <view class="loading-spinner"></view>
+  <text>加载订单中...</text>
+</view>

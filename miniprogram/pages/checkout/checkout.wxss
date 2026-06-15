@@ -1,0 +1,229 @@
+/* pages/checkout/checkout.wxss - 买单页面样式 */
+
+.checkout-page {
+  padding-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid var(--border);
+}
+
+/* 订单头部 */
+.checkout-header .header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.table-label {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+.order-status {
+  font-size: 24rpx;
+  background: var(--success);
+  color: #fff;
+  padding: 4rpx 20rpx;
+  border-radius: 20rpx;
+}
+.order-status.pending {
+  background: var(--warning);
+}
+.order-no {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+.order-time {
+  font-size: 22rpx;
+  color: var(--text-light);
+}
+.people-label {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-top: 8rpx;
+  display: block;
+}
+
+/* 菜品明细 */
+.checkout-item {
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+.checkout-item:last-child { border-bottom: none; }
+
+.item-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.item-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.item-name {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+.item-name.gift {
+  color: var(--success);
+}
+.item-qty {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+.item-price-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 4rpx;
+}
+.item-unit-price {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+.item-subtotal {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.item-discount-tag {
+  font-size: 20rpx;
+  background: #fff0e8;
+  color: var(--primary);
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.item-actions {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+.action-btn {
+  padding: 6rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  border: 2rpx solid var(--border);
+}
+.action-btn.danger { border-color: var(--danger); color: var(--danger); }
+.action-btn.success { border-color: var(--success); color: var(--success); }
+.action-btn.primary { border-color: var(--primary); color: var(--primary); }
+
+/* 折扣 */
+.discount-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+.discount-value {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: var(--primary);
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.arrow {
+  font-size: 32rpx;
+  color: var(--text-light);
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+  font-size: 26rpx;
+}
+.total-row.final {
+  margin-top: 12rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx solid var(--border);
+}
+.original-price { color: var(--text-light); text-decoration: line-through; }
+.discount-amount { color: var(--success); }
+.final-price {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+/* 支付方式 */
+.pay-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.pay-method {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 24rpx;
+  border: 2rpx solid var(--border);
+  border-radius: 12rpx;
+  transition: border-color 0.2s;
+}
+.pay-method:active {
+  border-color: var(--primary);
+  background: #fff8f5;
+}
+.pay-icon {
+  font-size: 40rpx;
+}
+.pay-name {
+  flex: 1;
+  font-size: 28rpx;
+}
+.pay-arrow {
+  font-size: 28rpx;
+  color: var(--text-light);
+}
+
+/* 支付记录 */
+.pay-record {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  font-size: 26rpx;
+  border-bottom: 2rpx solid var(--border);
+}
+.pay-record:last-child { border-bottom: none; }
+.pay-time {
+  color: var(--text-light);
+  font-size: 22rpx;
+}
+
+/* 取消订单 */
+.cancel-order-btn {
+  text-align: center;
+  color: var(--danger);
+  font-size: 28rpx;
+  padding: 16rpx;
+}
+
+/* 支付确认弹窗 */
+.pay-confirm-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  padding: 30rpx;
+}
+.pay-confirm-method {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+.pay-confirm-amount {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: var(--danger);
+}

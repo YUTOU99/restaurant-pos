@@ -1,0 +1,88 @@
+<!-- pages/admin/reports/reports.wxml - 数据报表 -->
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">数据报表</text>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'dashboard' ? 'active' : ''}}" data-tab="dashboard" catchtap="onTabChange">概览</view>
+    <view class="tab-item {{activeTab === 'daily' ? 'active' : ''}}" data-tab="daily" catchtap="onTabChange">每日</view>
+    <view class="tab-item {{activeTab === 'monthly' ? 'active' : ''}}" data-tab="monthly" catchtap="onTabChange">每月</view>
+    <view class="tab-item {{activeTab === 'sales' ? 'active' : ''}}" data-tab="sales" catchtap="onTabChange">销量排行</view>
+  </view>
+
+  <!-- 概览 -->
+  <block wx:if="{{activeTab === 'dashboard' && dashboard}}">
+    <view class="stats-grid">
+      <view class="stat-card"><text class="stat-val">¥{{dashboard.today_revenue}}</text><text class="stat-lbl">今日营收</text></view>
+      <view class="stat-card"><text class="stat-val">{{dashboard.today_orders}}</text><text class="stat-lbl">今日订单</text></view>
+      <view class="stat-card"><text class="stat-val">{{dashboard.pending_orders}}</text><text class="stat-lbl">待支付</text></view>
+      <view class="stat-card"><text class="stat-val">{{dashboard.occupied_tables}}</text><text class="stat-lbl">占用桌台</text></view>
+    </view>
+    <view class="card" wx:if="{{dashboard.top_sales && dashboard.top_sales.length > 0}}">
+      <view class="section-title">今日热销 Top 5</view>
+      <view class="sales-item" wx:for="{{dashboard.top_sales}}" wx:key="index">
+        <text class="sales-rank">{{index + 1}}</text>
+        <text class="sales-name">{{item.item_name}}</text>
+        <text class="sales-qty">×{{item.qty}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 每日报表 -->
+  <block wx:if="{{activeTab === 'daily'}}">
+    <view class="date-filter">
+      <input class="form-input date-input" type="text" value="{{dateRange.start}}" placeholder="开始日期" data-field="start" bindinput="onDateChange"/>
+      <text class="date-sep">至</text>
+      <input class="form-input date-input" type="text" value="{{dateRange.end}}" placeholder="结束日期" data-field="end" bindinput="onDateChange"/>
+      <button class="btn-primary btn-small" catchtap="loadDaily">查询</button>
+    </view>
+    <view class="card" wx:if="{{dailyTotals}}">
+      <view class="totals-row">
+        <text>合计营收: ¥{{dailyTotals.total_revenue}}</text>
+        <text>合计成本: ¥{{dailyTotals.total_cost}}</text>
+        <text>合计利润: ¥{{dailyTotals.total_profit}}</text>
+      </view>
+    </view>
+    <view class="list-card" wx:for="{{dailyReports}}" wx:key="id">
+      <view class="list-item">
+        <view class="list-item-left">
+          <text class="item-title">{{formatDate(item.summary_date)}}</text>
+          <text class="item-subtitle">营收: ¥{{item.total_revenue}} | 成本: ¥{{item.total_cost}} | 利润: ¥{{item.total_profit}}</text>
+          <text class="item-subtitle small">订单数: {{item.order_count}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 每月报表 -->
+  <block wx:if="{{activeTab === 'monthly'}}">
+    <view class="year-select">
+      <input class="form-input" type="number" value="{{year}}" placeholder="年份" bindinput="onYearChange" style="width:200rpx"/>
+    </view>
+    <view class="list-card" wx:for="{{monthlyReports}}" wx:key="index">
+      <view class="list-item">
+        <view class="list-item-left">
+          <text class="item-title">{{item.month}}</text>
+          <text class="item-subtitle">营收: ¥{{item.total_revenue}} | 成本: ¥{{item.total_cost}} | 利润: ¥{{item.total_profit}}</text>
+          <text class="item-subtitle small">订单数: {{item.order_count}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 销量排行 -->
+  <block wx:if="{{activeTab === 'sales'}}">
+    <view class="list-card">
+      <view class="sales-header">
+        <text>排名</text><text>菜品</text><text>销量</text><text>金额</text>
+      </view>
+      <view class="sales-item" wx:for="{{salesData}}" wx:key="index">
+        <text class="sales-rank">{{index + 1}}</text>
+        <text class="sales-name">{{item.item_name}}</text>
+        <text class="sales-qty">×{{item.total_quantity}}</text>
+        <text class="sales-amount">¥{{item.total_amount}}</text>
+      </view>
+    </view>
+  </block>
+</view>

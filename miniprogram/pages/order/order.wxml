@@ -1,0 +1,106 @@
+<!-- pages/order/order.wxml - 点菜页面（复刻美团） -->
+<view class="order-page">
+  <!-- 桌台信息头 -->
+  <view class="order-header">
+    <view class="header-left">
+      <text class="table-name">{{tableName}}</text>
+      <text class="people-count">{{peopleCount}}人</text>
+    </view>
+    <view class="header-right">
+      <view class="header-btn" catchtap="onGoCheckout">
+        <text>买单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主体：左侧分类 + 右侧菜品 -->
+  <view class="order-body">
+    <!-- 左侧分类栏 -->
+    <scroll-view class="category-bar" scroll-y show-scrollbar="{{false}}">
+      <view 
+        class="category-item {{activeCategory === index ? 'active' : ''}}"
+        wx:for="{{categories}}" wx:key="id"
+        data-index="{{index}}"
+        catchtap="selectCategory"
+      >
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- 右侧菜品列表 -->
+    <scroll-view class="menu-list" scroll-y show-scrollbar="{{false}}" scroll-into-view="menu-top">
+      <view class="menu-grid">
+        <view 
+          class="menu-card"
+          wx:for="{{menuItems}}" wx:key="id"
+          data-item="{{item}}"
+          catchtap="onMenuItemTap"
+        >
+          <!-- 菜品图片占位 -->
+          <view class="menu-image">
+            <text class="menu-image-text">{{item.name.slice(0,1)}}</text>
+          </view>
+          <view class="menu-info">
+            <text class="menu-name">{{item.name}}</text>
+            <text class="menu-price">¥{{item.price}}</text>
+          </view>
+          <!-- 已选数量徽标 -->
+          <view class="menu-badge" wx:if="{{selectedCountByItem(item.id) > 0}}">
+            <text>{{selectedCountByItem(item.id)}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部已选菜品栏（常驻） -->
+  <view class="bottom-cart-bar" wx:if="{{selectedCount > 0}}">
+    <view class="cart-info">
+      <text class="cart-count">已选 {{selectedCount}} 份</text>
+      <text class="cart-total">¥{{selectedTotal}}</text>
+    </view>
+    <view class="cart-items">
+      <scroll-view class="cart-scroll" scroll-x show-scrollbar="{{false}}">
+        <view class="cart-item" wx:for="{{selectedItems}}" wx:key="id">
+          <view class="cart-item-info">
+            <text class="cart-item-name {{item.is_gift ? 'gift' : ''}}">
+              {{item.item_name}}
+              <text wx:if="{{item.is_gift}}">(赠送)</text>
+            </text>
+            <view class="cart-item-controls">
+              <text class="ctrl-btn" data-itemid="{{item.id}}" data-delta="-1" catchtap="onChangeItemQty">−</text>
+              <text class="ctrl-num">{{item.quantity}}</text>
+              <text class="ctrl-btn" data-itemid="{{item.id}}" data-delta="1" catchtap="onChangeItemQty">+</text>
+              <text class="ctrl-del" data-itemid="{{item.id}}" catchtap="onRemoveItem">✕</text>
+            </view>
+          </view>
+          <text class="cart-item-price">¥{{item.subtotal}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+  <view class="cart-placeholder" wx:if="{{selectedCount > 0}}"></view>
+</view>
+
+<!-- ========== 菜品数量弹窗 ========== -->
+<view class="modal-mask" wx:if="{{showItemModal}}" catchtap="onCloseModal"></view>
+<view class="modal-content item-modal" wx:if="{{showItemModal}}">
+  <view class="modal-header">
+    <text class="modal-title">{{modalItem.name}}</text>
+    <text class="modal-close" catchtap="onCloseModal">✕</text>
+  </view>
+  <view class="modal-body">
+    <view class="modal-price">¥{{modalItem.price}} / 份</view>
+    <view class="modal-qty-selector">
+      <view class="stepper-btn" catchtap="onModalQtySubtract">−</view>
+      <input class="stepper-input" type="number" value="{{modalQuantity}}" 
+        min="1" bindinput="onModalQuantityChange"/>
+      <view class="stepper-btn" catchtap="onModalQtyAdd">+</view>
+    </view>
+    <view class="modal-subtotal">小计: ¥{{(modalItem.price * modalQuantity).toFixed(2)}}</view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-cancel" catchtap="onCloseModal">取消</button>
+    <button class="btn-primary" catchtap="onConfirmItem">加入订单</button>
+  </view>
+</view>

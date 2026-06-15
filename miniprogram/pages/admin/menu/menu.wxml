@@ -1,0 +1,68 @@
+<!-- pages/admin/menu/menu.wxml - 菜品管理 -->
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">菜品管理</text>
+    <button class="btn-primary btn-small" catchtap="onAdd">+ 新增菜品</button>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" data-tab="all" catchtap="onTabChange">全部</view>
+    <view class="tab-item {{activeTab === 'on' ? 'active' : ''}}" data-tab="on" catchtap="onTabChange">上架</view>
+    <view class="tab-item {{activeTab === 'off' ? 'active' : ''}}" data-tab="off" catchtap="onTabChange">下架</view>
+  </view>
+
+  <view class="list-card" wx:for="{{filteredItems}}" wx:key="id">
+    <view class="list-item">
+      <view class="list-item-left">
+        <text class="item-title">{{item.name}}</text>
+        <text class="item-subtitle">
+          ¥{{item.price}} | {{item.category_name}}
+          <text wx:if="{{item.status === 'off'}}" class="tag tag-danger">已下架</text>
+        </text>
+      </view>
+      <view class="list-item-right">
+        <button class="btn-secondary btn-small" 
+          data-item="{{item}}" catchtap="onToggleStatus">
+          {{item.status === 'on' ? '下架' : '上架'}}
+        </button>
+        <button class="btn-secondary btn-small" data-item="{{item}}" catchtap="onEdit">编辑</button>
+        <button class="btn-danger btn-small" data-id="{{item.id}}" catchtap="onDelete">删除</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 菜品弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" catchtap="closeModal"></view>
+<view class="modal-content" wx:if="{{showModal}}">
+  <view class="modal-header">
+    <text class="modal-title">{{editMode ? '编辑' : '新增'}}菜品</text>
+    <text class="modal-close" catchtap="closeModal">✕</text>
+  </view>
+  <view class="modal-body">
+    <view class="form-group">
+      <text class="form-label">菜品名称</text>
+      <input class="form-input" value="{{form.name}}" placeholder="如: 宫保鸡丁" data-field="name" bindinput="onFormInput"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">售价 (元)</text>
+      <input class="form-input" type="digit" value="{{form.price}}" placeholder="38" data-field="price" bindinput="onFormInput"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">所属分类</text>
+      <picker range="{{categories}}" range-key="name" value="{{form.category_id}}" bindchange="onFormInput" data-field="category_id">
+        <view class="form-input">{{categories.find(c => c.id == form.category_id)?.name || '请选择分类'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">菜品图片</text>
+      <button class="btn-secondary btn-small" catchtap="onUploadImage">选择图片</button>
+      <image wx:if="{{form.image}}" src="{{form.image}}" mode="aspectFit" style="width:200rpx;height:200rpx;margin-top:10rpx;"/>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-cancel" catchtap="closeModal">取消</button>
+    <button class="btn-primary" catchtap="onSave">保存</button>
+  </view>
+</view>

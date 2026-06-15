@@ -1,0 +1,162 @@
+/* 共用管理页面样式 */
+
+.page-container { padding: 20rpx; }
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+.page-title {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+/* 列表卡片 */
+.list-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.item-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  display: block;
+}
+.item-subtitle {
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-top: 4rpx;
+  display: block;
+}
+.item-subtitle.small {
+  font-size: 22rpx;
+}
+
+.list-item-right {
+  display: flex;
+  gap: 12rpx;
+  flex-shrink: 0;
+}
+
+/* 标签栏 */
+.tab-bar {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 8rpx;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  border-radius: 10rpx;
+  color: var(--text-secondary);
+}
+.tab-item.active {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* 操作栏 */
+.action-bar {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 统计网格 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+.stat-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+.stat-val {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+.stat-lbl {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-top: 8rpx;
+}
+
+/* 日期筛选 */
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+.date-input { flex: 1; }
+.date-sep { color: var(--text-light); }
+
+/* 合计 */
+.totals-row {
+  display: flex;
+  justify-content: space-around;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 销量排行 */
+.sales-header {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid var(--border);
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+.sales-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid var(--border);
+  font-size: 26rpx;
+}
+.sales-item:last-child { border-bottom: none; }
+.sales-rank {
+  width: 60rpx;
+  font-weight: 600;
+  color: var(--primary);
+}
+.sales-name { flex: 1; }
+.sales-qty {
+  width: 100rpx;
+  text-align: right;
+  color: var(--text-secondary);
+}
+.sales-amount {
+  width: 120rpx;
+  text-align: right;
+  font-weight: 600;
+}
+
+.year-select { margin-bottom: 20rpx; }
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 2rpx solid var(--border);
+}
